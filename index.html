@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ouly Touré – Ingénieure Business Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08080e;--surface:#0f0f18;--card:#141420;--border:#222236;
+  --accent:#7c6fff;--accent2:#4ecdc4;--accent3:#ff8c69;
+  --text:#eeedf8;--muted:#8886a8;--subtle:#55537a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(14px);background:rgba(8,8,14,.8);border-bottom:1px solid var(--border);padding:.75rem 0}
+.nav-inner{max-width:900px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:.2s}
+.nav-links a:hover{color:var(--text)}
+
+/* LAYOUT */
+.container{max-width:900px;margin:0 auto;padding:0 2rem}
+section{padding:5rem 0}
+.section-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:2rem;font-weight:400;color:var(--text);margin-bottom:.5rem}
+.section-sub{font-size:14px;color:var(--muted);max-width:540px;margin-bottom:2.5rem}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(124,111,255,.1) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.status-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--accent2);background:rgba(78,205,196,.08);border:1px solid rgba(78,205,196,.2);border-radius:20px;padding:5px 14px;margin-bottom:2rem}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,7vw,4.5rem);font-weight:400;line-height:1.05;color:var(--text);margin-bottom:1rem}
+.hero-name em{color:var(--accent);font-style:normal}
+.hero-role{font-size:1.1rem;color:var(--muted);margin-bottom:.5rem;font-weight:300}
+.hero-desc{font-size:15px;color:var(--muted);max-width:500px;line-height:1.8;margin-bottom:2.5rem}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2.5rem}
+.pill{font-size:12px;padding:5px 13px;border-radius:20px;border:1px solid var(--border);color:var(--subtle);background:var(--card);transition:.2s}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:10px 22px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#9585ff;transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* SKILLS */
+#competences{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:.25s}
+.skill-card:hover{border-color:rgba(124,111,255,.4);transform:translateY(-3px)}
+.skill-header{display:flex;align-items:center;gap:10px;margin-bottom:.6rem}
+.skill-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ic-bi{background:rgba(124,111,255,.12)}
+.ic-data{background:rgba(78,205,196,.1)}
+.ic-ml{background:rgba(255,140,105,.1)}
+.ic-dev{background:rgba(255,168,220,.1)}
+.ic-bd{background:rgba(100,200,100,.1)}
+.ic-db{background:rgba(255,200,60,.1)}
+.skill-name{font-size:14px;font-weight:500;color:var(--text)}
+.skill-tools{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:.25s;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:.25s}
+.proj-card.bi::before{background:linear-gradient(90deg,var(--accent),transparent)}
+.proj-card.nlp::before{background:linear-gradient(90deg,var(--accent2),transparent)}
+.proj-card.ml::before{background:linear-gradient(90deg,var(--accent3),transparent)}
+.proj-card.dev::before{background:linear-gradient(90deg,#ff8cd4,transparent)}
+.proj-card.bd::before{background:linear-gradient(90deg,#7ddd7d,transparent)}
+.proj-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.proj-card:hover::before{opacity:1}
+.proj-meta{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+.proj-badge{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.badge-bi{background:rgba(124,111,255,.12);color:#a89cff;border:1px solid rgba(124,111,255,.2)}
+.badge-nlp{background:rgba(78,205,196,.1);color:#4ecdc4;border:1px solid rgba(78,205,196,.2)}
+.badge-ml{background:rgba(255,140,105,.12);color:#ffa880;border:1px solid rgba(255,140,105,.2)}
+.badge-dev{background:rgba(255,168,220,.1);color:#ff9ee0;border:1px solid rgba(255,168,220,.2)}
+.badge-bd{background:rgba(100,200,100,.1);color:#7ddd7d;border:1px solid rgba(100,200,100,.2)}
+.proj-year{font-size:12px;color:var(--subtle)}
+.proj-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:.6rem;line-height:1.4}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.proj-bullets{list-style:none;margin-bottom:1rem}
+.proj-bullets li{font-size:12px;color:var(--muted);padding:2px 0;padding-left:16px;position:relative}
+.proj-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:11px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag-item{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--subtle)}
+.proj-goal{font-size:12px;color:var(--accent2);margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);font-style:italic}
+
+/* EDUCATION */
+#formation{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+.timeline-item{position:relative;padding-bottom:2.5rem}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;left:-2.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);margin-top:5px}
+.timeline-year{font-size:12px;color:var(--accent);font-weight:500;margin-bottom:.3rem}
+.timeline-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:.2rem}
+.timeline-school{font-size:13px;color:var(--muted);margin-bottom:.4rem}
+.timeline-desc{font-size:13px;color:var(--subtle);line-height:1.6}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:2rem}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;align-items:center;gap:12px;text-decoration:none;transition:.2s}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.contact-icon{width:38px;height:38px;border-radius:9px;background:rgba(124,111,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-label{font-size:11px;color:var(--subtle);margin-bottom:2px}
+.contact-value{font-size:13px;color:var(--text);word-break:break-all}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem 0;text-align:center}
+footer p{font-size:13px;color:var(--subtle)}
+footer span{color:var(--accent)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+@media(max-width:600px){
+  .projects-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero-name{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Ouly <span>Touré</span></a>
+    <ul class="nav-links">
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#formation">Formation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="container">
+    <div class="status-badge"><span class="status-dot"></span> Disponible · Dakar, Sénégal</div>
+    <h1 class="hero-name">Ouly<br><em>Touré</em></h1>
+    <p class="hero-role">Ingénieure en Informatique · Option Business Intelligence</p>
+    <p class="hero-desc">Je transforme les données brutes en décisions stratégiques. Spécialisée en entrepôts de données, machine learning, NLP et visualisation analytique.</p>
+    <div class="hero-pills">
+      <span class="pill">Power BI</span>
+      <span class="pill">Python</span>
+      <span class="pill">SQL Server</span>
+      <span class="pill">Talend / SSIS</span>
+      <span class="pill">Machine Learning</span>
+      <span class="pill">NLP / BERT</span>
+      <span class="pill">Apache Spark</span>
+      <span class="pill">Streamlit</span>
+      <span class="pill">Flutter</span>
+      <span class="pill">Flask</span>
+      <span class="pill">TensorFlow</span>
+      <span class="pill">Docker</span>
+    </div>
+    <div class="hero-cta">
+      <a href="tel:+221774034883" class="btn btn-primary">📞 +221 77 403 48 83</a>
+      <a href="https://github.com/oulimata403" target="_blank" rel="noopener" class="btn btn-secondary">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        Voir mes projets GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="container">
+    <span class="section-tag">Expertise</span>
+    <h2 class="section-title">Compétences clés</h2>
+    <p class="section-sub">Des compétences couvrant l'ensemble du cycle de la donnée, de l'ingestion à la visualisation décisionnelle.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon ic-bi">📊</div>
+          <div class="skill-name">Business Intelligence</div>
+        </div>
+        <div class="skill-tools">Power BI · Tableau · SSIS · SSAS · Cubes OLAP · KPI · Reporting</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon ic-data">🗃️</div>
+          <div class="skill-name">Data Warehouse</div>
+        </div>
+        <div class="skill-tools">Schéma en étoile/flocon · Data Vault 2.0 · ETL Talend · SQL Server · MySQL · PostgreSQL</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon ic-ml">🧠</div>
+          <div class="skill-name">Machine Learning</div>
+        </div>
+        <div class="skill-tools">Scikit-learn · TensorFlow · Keras · KNN · Naive Bayes · ANN · Réseaux de neurones</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon ic-data">💬</div>
+          <div class="skill-name">NLP / Traitement du texte</div>
+        </div>
+        <div class="skill-tools">BERT fine-tuning · TF-IDF · Word embeddings · Analyse de sentiment · Classification</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon ic-bd">⚡</div>
+          <div class="skill-name">Big Data</div>
+        </div>
+        <div class="skill-tools">Apache Spark · DataFrames · Spark SQL · Docker · Cluster distribué · Jupyter</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon ic-dev">📱</div>
+          <div class="skill-name">Développement</div>
+        </div>
+        <div class="skill-tools">Python · Java · SQL · Flutter · Flask · HTML/CSS/JS · Streamlit · API REST</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon ic-db">🗺️</div>
+          <div class="skill-name">SIG & Spatial BI</div>
+        </div>
+        <div class="skill-tools">QGIS · ArcMap · Données géospatiales · Intégration SIG dans projets BI</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon ic-bi">🔧</div>
+          <div class="skill-name">Outils & Méthodes</div>
+        </div>
+        <div class="skill-tools">GitHub · UML · Draw.io · Excel avancé · VS Code · Gestion de projet · Cahier des charges</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="container">
+    <span class="section-tag">Réalisations</span>
+    <h2 class="section-title">Projets académiques</h2>
+    <p class="section-sub">L'ensemble de mes projets réalisés en Master et Licence, couvrant la BI, le NLP, le ML, le Big Data et le développement.</p>
+
+    <div class="projects-grid">
+
+      <!-- SENELEC NLP -->
+      <div class="proj-card nlp">
+        <div class="proj-meta">
+          <span class="proj-badge badge-nlp">NLP</span>
+          <span class="proj-year">2024–2025</span>
+        </div>
+        <div class="proj-title">Analyse de la perception des usagers SENELEC</div>
+        <div class="proj-desc">Analyse des avis clients collectés sur les réseaux sociaux pour mesurer la satisfaction et identifier les points d'amélioration du service.</div>
+        <ul class="proj-bullets">
+          <li>Collecte de données textuelles issues des réseaux sociaux</li>
+          <li>Nettoyage, prétraitement et normalisation NLP</li>
+          <li>Modèle BERT fine-tuné pour l'analyse de sentiment</li>
+          <li>Classification : positif / neutre / négatif</li>
+          <li>Dashboard interactif Power BI & Streamlit</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">NLP</span><span class="tag-item">BERT</span><span class="tag-item">Python</span><span class="tag-item">Power BI</span><span class="tag-item">Streamlit</span>
+        </div>
+        <div class="proj-goal">Objectif : aider à la prise de décision par identification des points faibles du service client.</div>
+      </div>
+
+      <!-- DATA WAREHOUSE SUPERSTORE -->
+      <div class="proj-card bi">
+        <div class="proj-meta">
+          <span class="proj-badge badge-bi">Business Intelligence</span>
+          <span class="proj-year">2024–2025</span>
+        </div>
+        <div class="proj-title">Data Warehouse Retail – Superstore</div>
+        <div class="proj-desc">Conception complète d'un entrepôt de données décisionnel basé sur les données de vente retail (dataset Kaggle Superstore).</div>
+        <ul class="proj-bullets">
+          <li>Modélisation schéma en étoile / flocon (Draw.io)</li>
+          <li>ETL complet avec SSIS / Talend</li>
+          <li>Création de la base SQL Server « BD_store »</li>
+          <li>Conception de cubes OLAP avec SSAS</li>
+          <li>Tableaux de bord Power BI avec KPI ventes & profits</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">Data Warehouse</span><span class="tag-item">Talend</span><span class="tag-item">SSIS</span><span class="tag-item">Power BI</span><span class="tag-item">SSAS</span>
+        </div>
+        <div class="proj-goal">Objectif : permettre une analyse rapide et stratégique des performances commerciales.</div>
+      </div>
+
+      <!-- CHAMPIONS LEAGUE -->
+      <div class="proj-card bd">
+        <div class="proj-meta">
+          <span class="proj-badge badge-bd">Data Analytics</span>
+          <span class="proj-year">2024–2025</span>
+        </div>
+        <div class="proj-title">Champions League 2023/2024 – Scraping & Visualisation</div>
+        <div class="proj-desc">Application interactive d'analyse de toute la saison 2023/2024 de la Ligue des Champions à partir de données scrapées sur le site UEFA.</div>
+        <ul class="proj-bullets">
+          <li>Web scraping automatisé depuis UEFA (BeautifulSoup)</li>
+          <li>Nettoyage et structuration des données avec Pandas</li>
+          <li>Analyse des classements, résultats, statistiques joueurs</li>
+          <li>Application Streamlit interactive et dynamique</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">BeautifulSoup</span><span class="tag-item">Pandas</span><span class="tag-item">Streamlit</span><span class="tag-item">Python</span>
+        </div>
+        <div class="proj-goal">Objectif : transformer des données sportives brutes en insights visuels interactifs.</div>
+      </div>
+
+      <!-- NLP VACCINS -->
+      <div class="proj-card nlp">
+        <div class="proj-meta">
+          <span class="proj-badge badge-nlp">NLP</span>
+          <span class="proj-year">2024–2025</span>
+        </div>
+        <div class="proj-title">NLP – Classification des Vaccins</div>
+        <div class="proj-desc">Traitement automatique de texte dans le domaine médical pour automatiser la catégorisation d'informations liées aux vaccins.</div>
+        <ul class="proj-bullets">
+          <li>Collecte de textes médicaux liés aux vaccins</li>
+          <li>Prétraitement et nettoyage des données textuelles</li>
+          <li>Extraction de caractéristiques avec TF-IDF</li>
+          <li>Modèle de classification multi-classes</li>
+          <li>Évaluation des performances (accuracy, F1-score)</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">NLP</span><span class="tag-item">TF-IDF</span><span class="tag-item">Scikit-learn</span><span class="tag-item">Python</span>
+        </div>
+        <div class="proj-goal">Objectif : automatiser la catégorisation d'informations médicales pour faciliter leur exploitation.</div>
+      </div>
+
+      <!-- PRÉDICTION DÉLAIS CALL CENTER -->
+      <div class="proj-card ml">
+        <div class="proj-meta">
+          <span class="proj-badge badge-ml">Machine Learning</span>
+          <span class="proj-year">2024–2025</span>
+        </div>
+        <div class="proj-title">Prédiction des délais d'attente – Centre d'appel VANAD</div>
+        <div class="proj-desc">Développement d'un moteur de simulation et d'un modèle de réseau de neurones pour prédire les délais d'attente dans un centre d'appel.</div>
+        <ul class="proj-bullets">
+          <li>Moteur de simulation Java pour générer des données d'apprentissage</li>
+          <li>Entraînement d'un ANN (réseau de neurones) sous Python</li>
+          <li>Comparaison de performances : ANN vs LES vs Avg-LES</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">Java</span><span class="tag-item">Python</span><span class="tag-item">ANN</span><span class="tag-item">Simulation</span>
+        </div>
+        <div class="proj-goal">Objectif : optimiser la gestion des ressources dans un centre d'appel par prédiction intelligente.</div>
+      </div>
+
+      <!-- DATA WAREHOUSE KWS -->
+      <div class="proj-card bi">
+        <div class="proj-meta">
+          <span class="proj-badge badge-bi">Data Warehouse</span>
+          <span class="proj-year">2024–2025</span>
+        </div>
+        <div class="proj-title">Data Warehouse – Gestion des commandes KWS</div>
+        <div class="proj-desc">Entrepôt de données pour optimiser la gestion des commandes du groupe KWS avec modélisation Data Vault 2.0.</div>
+        <ul class="proj-bullets">
+          <li>Conception du modèle Data Vault 2.0</li>
+          <li>Dictionnaires de données (tables faits & dimensions)</li>
+          <li>Matrice de compatibilité des axes d'analyse</li>
+          <li>Rapports Power BI : top clients, CA par zone géographique</li>
+          <li>KPI : montant commandes par catégorie, performance commerciaux</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">Data Vault 2.0</span><span class="tag-item">SQL Server</span><span class="tag-item">Power BI</span>
+        </div>
+        <div class="proj-goal">Objectif : pilotage stratégique des ventes et performance par filiale et zone.</div>
+      </div>
+
+      <!-- NLP CLOUD -->
+      <div class="proj-card nlp">
+        <div class="proj-meta">
+          <span class="proj-badge badge-nlp">NLP / Cloud</span>
+          <span class="proj-year">2024–2025</span>
+        </div>
+        <div class="proj-title">NLP / TAL – Analyse textuelle & Déploiement Cloud</div>
+        <div class="proj-desc">Prétraitement et vectorisation de données textuelles pour des tâches de classification avec déploiement cloud sur GCP.</div>
+        <ul class="proj-bullets">
+          <li>Vectorisation : sac de mots, word embeddings</li>
+          <li>Modèles de classification et analyse de sentiment</li>
+          <li>Compétitions sur Zindi.africa</li>
+          <li>Déploiement sur Google Cloud Platform (GCP)</li>
+          <li>Surveillance et maintenance du modèle en production</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">NLP</span><span class="tag-item">GCP</span><span class="tag-item">Python</span><span class="tag-item">Zindi</span>
+        </div>
+        <div class="proj-goal">Objectif : déployer des modèles NLP scalables en environnement cloud.</div>
+      </div>
+
+      <!-- MACHINE LEARNING MÉDICAL -->
+      <div class="proj-card ml">
+        <div class="proj-meta">
+          <span class="proj-badge badge-ml">Machine Learning</span>
+          <span class="proj-year">2023–2024</span>
+        </div>
+        <div class="proj-title">Machine Learning Médical – Cancer & Diabète</div>
+        <div class="proj-desc">Modèles prédictifs supervisés pour le diagnostic du cancer du sein et la prédiction du diabète avec interface web pour professionnels de santé.</div>
+        <ul class="proj-bullets">
+          <li>Datasets : Breast-Cancer-Wisconsin & Pima-Indians-Diabetes</li>
+          <li>Algorithmes : KNN et Naive Bayes</li>
+          <li>Prétraitement, entraînement, validation des modèles</li>
+          <li>Application web Flask pour utilisateurs finaux</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">KNN</span><span class="tag-item">Naive Bayes</span><span class="tag-item">Flask</span><span class="tag-item">Python</span>
+        </div>
+        <div class="proj-goal">Objectif : assister les diagnostics médicaux grâce à des modèles prédictifs accessibles.</div>
+      </div>
+
+      <!-- BIG DATA SPARK -->
+      <div class="proj-card bd">
+        <div class="proj-meta">
+          <span class="proj-badge badge-bd">Big Data</span>
+          <span class="proj-year">2023–2024</span>
+        </div>
+        <div class="proj-title">Big Data – Apache Spark & Northwind</div>
+        <div class="proj-desc">Traitement de données massives avec Apache Spark sur un cluster distribué, en exploitant la base de données Northwind.</div>
+        <ul class="proj-bullets">
+          <li>Création de DataFrames depuis la base Northwind</li>
+          <li>Requêtes Spark SQL : clients, commandes, détails</li>
+          <li>Cluster Spark sur 4 conteneurs Docker</li>
+          <li>Scripts Python / Jupyter pour visualisation Big Data</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">Apache Spark</span><span class="tag-item">Docker</span><span class="tag-item">Spark SQL</span><span class="tag-item">Jupyter</span>
+        </div>
+        <div class="proj-goal">Objectif : démontrer la maîtrise du traitement distribué à grande échelle.</div>
+      </div>
+
+      <!-- FLUTTER -->
+      <div class="proj-card dev">
+        <div class="proj-meta">
+          <span class="proj-badge badge-dev">Mobile</span>
+          <span class="proj-year">2023–2024</span>
+        </div>
+        <div class="proj-title">Application mobile Flutter – Citations</div>
+        <div class="proj-desc">Application mobile multiplateforme (Android/iOS) pour récupérer, afficher et gérer des citations via une API externe.</div>
+        <ul class="proj-bullets">
+          <li>Architecture modulaire (models, services, providers, widgets)</li>
+          <li>Gestion d'état avec Provider</li>
+          <li>Persistance locale avec SQLite</li>
+          <li>Interface moderne avec animations et gestion des erreurs</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">Flutter</span><span class="tag-item">Dart</span><span class="tag-item">SQLite</span><span class="tag-item">API REST</span>
+        </div>
+        <div class="proj-goal">Objectif : application mobile moderne, maintenable et extensible.</div>
+      </div>
+
+      <!-- MICROSERVICES -->
+      <div class="proj-card dev">
+        <div class="proj-meta">
+          <span class="proj-badge badge-dev">Architecture</span>
+          <span class="proj-year">2023–2024</span>
+        </div>
+        <div class="proj-title">Migration e-commerce – Architecture Microservices</div>
+        <div class="proj-desc">Migration d'une application e-commerce monolithique vers une architecture microservices pour améliorer la scalabilité et la maintenabilité.</div>
+        <ul class="proj-bullets">
+          <li>Décomposition en modules : Produits, Ventes, Paiements, Stats</li>
+          <li>Bases de données isolées par service</li>
+          <li>API REST et communication inter-services</li>
+          <li>Calcul de KPI et optimisation des performances</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">Microservices</span><span class="tag-item">API REST</span><span class="tag-item">SOA</span><span class="tag-item">KPI</span>
+        </div>
+        <div class="proj-goal">Objectif : améliorer la scalabilité, modularité et maintenabilité de l'application.</div>
+      </div>
+
+      <!-- DATA WAREHOUSE RH -->
+      <div class="proj-card bi">
+        <div class="proj-meta">
+          <span class="proj-badge badge-bi">Data Warehouse</span>
+          <span class="proj-year">2023–2024</span>
+        </div>
+        <div class="proj-title">Data Warehouse RH – Système décisionnel</div>
+        <div class="proj-desc">Conception d'un système décisionnel RH complet avec Talend et Power BI pour le reporting et l'analyse des ressources humaines.</div>
+        <ul class="proj-bullets">
+          <li>Modélisation Data Vault 2.0</li>
+          <li>ETL complet avec Talend</li>
+          <li>Rapports interactifs Power BI</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">Data Vault 2.0</span><span class="tag-item">Talend</span><span class="tag-item">Power BI</span>
+        </div>
+        <div class="proj-goal">Objectif : centraliser et analyser les données RH pour la prise de décision.</div>
+      </div>
+
+      <!-- CHARCUTERIE -->
+      <div class="proj-card dev">
+        <div class="proj-meta">
+          <span class="proj-badge badge-dev">Web & Mobile</span>
+          <span class="proj-year">2022–2023</span>
+        </div>
+        <div class="proj-title">Application web & mobile – Gestion de Charcuterie</div>
+        <div class="proj-desc">Projet de fin de Licence : conception et développement d'une application complète de gestion pour une charcuterie avec suivi en temps réel.</div>
+        <ul class="proj-bullets">
+          <li>Gestion des produits, commandes et clients</li>
+          <li>Développement front-end & back-end</li>
+          <li>Base de données PostgreSQL</li>
+          <li>Interface responsive et suivi des commandes en temps réel</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">HTML/CSS/JS</span><span class="tag-item">PostgreSQL</span><span class="tag-item">Mobile</span><span class="tag-item">Fullstack</span>
+        </div>
+        <div class="proj-goal">Objectif : application orientée utilisateur avec navigation intuitive.</div>
+      </div>
+
+      <!-- GESTION ÉTUDIANTS -->
+      <div class="proj-card dev">
+        <div class="proj-meta">
+          <span class="proj-badge badge-dev">Génie Logiciel</span>
+          <span class="proj-year">2022–2023</span>
+        </div>
+        <div class="proj-title">Application de gestion d'étudiants</div>
+        <div class="proj-desc">Conception UML et développement d'une application de gestion complète des étudiants avec authentification et interface utilisateur.</div>
+        <ul class="proj-bullets">
+          <li>Conception UML (diagrammes de classe, séquence)</li>
+          <li>Développement Java + MySQL</li>
+          <li>Gestion CRUD complète</li>
+          <li>Interface utilisateur avec système d'authentification</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="tag-item">Java</span><span class="tag-item">MySQL</span><span class="tag-item">UML</span><span class="tag-item">CRUD</span>
+        </div>
+        <div class="proj-goal">Objectif : application robuste respectant les bonnes pratiques du génie logiciel.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="container">
+    <span class="section-tag">Parcours</span>
+    <h2 class="section-title">Formation</h2>
+    <p class="section-sub">Mon parcours académique à l'Université Cheikh Anta Diop de Dakar.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2024 – 2025</div>
+        <div class="timeline-title">Master 2 Informatique – Option Business Intelligence</div>
+        <div class="timeline-school">UCAD – Faculté des Sciences et Techniques · Dakar, Sénégal</div>
+        <div class="timeline-desc">Approfondissement en modélisation des entrepôts de données, apprentissage automatique, systèmes décisionnels, NLP et Big Data.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2023 – 2024</div>
+        <div class="timeline-title">Master 1 Informatique – Systèmes d'Informations Répartis</div>
+        <div class="timeline-school">UCAD – Faculté des Sciences et Techniques · Dakar, Sénégal</div>
+        <div class="timeline-desc">Architectures distribuées, bases de données avancées, développement d'applications web, microservices, gestion de projets informatiques.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2022 – 2023</div>
+        <div class="timeline-title">Licence Informatique – Génie Logiciel</div>
+        <div class="timeline-school">UCAD – Faculté des Sciences et Techniques · Dakar, Sénégal</div>
+        <div class="timeline-desc">Algorithmique, programmation orientée objet (Java, Python), conception de bases de données, développement logiciel.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2019 – 2020</div>
+        <div class="timeline-title">Baccalauréat Scientifique – Série S2</div>
+        <div class="timeline-school">Lycée de Nganda · Sénégal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="section-tag">Me contacter</span>
+    <h2 class="section-title">Prénoms contact</h2>
+    <p class="section-sub">Disponible pour des opportunités de stage, collaboration ou emploi en Business Intelligence et Data Analytics.</p>
+    <div class="contact-grid">
+      <a href="mailto:oulimatat17@gmail.com" class="contact-card">
+        <div class="contact-icon">
+          <svg width="18" height="18" fill="none" stroke="#7c6fff" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">oulimatat17@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+221774034883" class="contact-card">
+        <div class="contact-icon">
+          <svg width="18" height="18" fill="none" stroke="#4ecdc4" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 11.72 2 2 0 0 1 3.06 1h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 21 16z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Téléphone</div>
+          <div class="contact-value">+221 77 403 48 83</div>
+        </div>
+      </a>
+      <a href="https://github.com/oulimata403" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon">
+          <svg width="18" height="18" fill="#a89cff" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">github.com/oulimata403</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg width="18" height="18" fill="none" stroke="#ff8c69" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Localisation</div>
+          <div class="contact-value">Dakar, Keur Massar · Sénégal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Ouly Touré</span> · Ingénieure en Informatique – Business Intelligence · Dakar, Sénégal</p>
+</footer>
+
+</body>
+</html>
